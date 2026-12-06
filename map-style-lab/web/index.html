@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Map Style Lab · 地图样式表达式工作台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>Map Style Lab</h1>
+        <p>含空属性站点图 · 类型化样式表达式 · 独立图形入口</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <label>缩放 z
+        <input id="zoom" type="number" min="6" max="18" step="1" value="10" />
+      </label>
+      <label>求值策略
+        <select id="strategy">
+          <option value="sequential">逐条求值</option>
+          <option value="compiled">编译匹配表</option>
+        </select>
+      </label>
+      <label>规则优先级
+        <select id="profile">
+          <option value="default">默认优先级</option>
+          <option value="reverse">反向优先级</option>
+          <option value="fallback-first">回退优先演示</option>
+        </select>
+      </label>
+      <button id="btn-reference" class="accent">独立参照值</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-panel">
+      <div class="canvas-toolbar">
+        <div class="zoom-slider">
+          <span>z6</span>
+          <input id="zoom-slider" type="range" min="6" max="18" step="1" value="10" />
+          <span>z18</span>
+          <strong id="bucket-label">桶：—</strong>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-pick">拾取工具</button>
+          <button id="btn-snapshot">存当前快照</button>
+          <button id="btn-compare">并排对照</button>
+          <button id="btn-undo">撤销</button>
+          <button id="btn-redo">重做</button>
+          <button id="btn-restore">恢复样例原始状态</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="map" width="900" height="620"></canvas>
+        <div id="hover-tip" class="hover-tip hidden"></div>
+      </div>
+
+      <div class="threshold-bar">
+        <strong>缩放阈值（在制图画布内编辑）：</strong>
+        <label>阈值 1 <input id="th0" type="number" step="0.5" value="11" /></label>
+        <label>阈值 2 <input id="th1" type="number" step="0.5" value="13" /></label>
+        <button id="btn-apply-threshold">应用阈值</button>
+        <span class="hint">相邻缩放级共用同一桶，直到跨过下一个阈值。</span>
+      </div>
+
+      <div class="layer-bar" id="layer-bar"></div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="card">
+        <h2>拾取结果（含实际命中规则来源）</h2>
+        <div id="pick-panel" class="pick-panel empty">点击画布上的符号开始拾取。</div>
+      </section>
+
+      <section class="card">
+        <h2>求值轨迹</h2>
+        <div id="trace-panel" class="trace-panel empty">拾取地物后显示逐步表达式求值。</div>
+      </section>
+
+      <section class="card">
+        <h2>单输入修改</h2>
+        <div class="edit-form">
+          <label>地物
+            <select id="edit-feature"></select>
+          </label>
+          <label>属性键
+            <input id="edit-key" type="text" value="passengers" />
+          </label>
+          <label>新值（留 DELETE 表示删除字段）
+            <input id="edit-value" type="text" placeholder='0 / "" / null / true / DELETE' />
+          </label>
+          <button id="btn-apply-edit">只改这一处输入</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>碰撞占位与回退</h2>
+        <div id="collision-panel" class="collision-panel"></div>
+      </section>
+    </aside>
+  </main>
+
+  <section id="modal" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h2 id="modal-title">对照</h2>
+        <button id="modal-close">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </section>
+
+  <footer class="statusbar">
+    <span id="status">就绪：已自动打开含空属性的站点图</span>
+    <span id="engine-state"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

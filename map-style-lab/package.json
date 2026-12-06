@@ -1,0 +1,16 @@
+{
+  "name": "map-style-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "地图样式表达式工作台：类型化规则、空/零/缺失/失败区分、编译匹配表与逐条求值对照",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "python3 -m unittest discover -s tests -v",
+    "inspect": "python3 cli.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
