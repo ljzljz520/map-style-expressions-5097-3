@@ -1,0 +1,124 @@
+{
+  "artifact": "night-light-missing",
+  "schema": "night-light-missing/v1",
+  "title": "夜灯缺记成件：新资料中未留灯号的班次与连线清单",
+  "project": "夜航渡口新资料（灯号班次）",
+  "summary": {
+    "links_total": 10,
+    "links_with_any_lamp": 6,
+    "links_without_any_lamp": 4,
+    "trips_total": 15,
+    "trips_missing_light": 8
+  },
+  "missing_links": [
+    {
+      "link_id": "L03",
+      "name": "星桥—灯洲",
+      "from_port": "P03",
+      "to_port": "P05",
+      "trip_count": 2,
+      "missing_trip_ids": [
+        "L03-N1",
+        "L03-N2"
+      ],
+      "legacy_rule": "ferry-unknown-ferry-fallback",
+      "legacy_color": "#2e86c1",
+      "legacy_implies_night": null,
+      "record": "no-night-light-on-any-trip"
+    },
+    {
+      "link_id": "L06",
+      "name": "下沙—灯洲",
+      "from_port": "P05",
+      "to_port": "P07",
+      "trip_count": 2,
+      "missing_trip_ids": [
+        "L06-N1",
+        "L06-N2"
+      ],
+      "legacy_rule": "ferry-restricted-ferry-allow",
+      "legacy_color": "#229954",
+      "legacy_implies_night": true,
+      "record": "no-night-light-on-any-trip"
+    },
+    {
+      "link_id": "L08",
+      "name": "榕渡—下沙",
+      "from_port": "P06",
+      "to_port": "P07",
+      "trip_count": 1,
+      "missing_trip_ids": [
+        "L08-N1"
+      ],
+      "legacy_rule": "ferry-restricted-ferry-deny",
+      "legacy_color": "#e74c3c",
+      "legacy_implies_night": false,
+      "record": "no-night-light-on-any-trip"
+    },
+    {
+      "link_id": "L10",
+      "name": "星桥—南闸",
+      "from_port": "P03",
+      "to_port": "P08",
+      "trip_count": 1,
+      "missing_trip_ids": [
+        "L10-N1"
+      ],
+      "legacy_rule": "ferry-unknown-ferry-fallback",
+      "legacy_color": "#2e86c1",
+      "legacy_implies_night": null,
+      "record": "no-night-light-on-any-trip"
+    }
+  ],
+  "missing_trips": [
+    {
+      "link_id": "L01",
+      "trip_id": "L01-N2",
+      "time": "23:50",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L03",
+      "trip_id": "L03-N1",
+      "time": "21:30",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L03",
+      "trip_id": "L03-N2",
+      "time": "23:10",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L06",
+      "trip_id": "L06-N1",
+      "time": "21:40",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L06",
+      "trip_id": "L06-N2",
+      "time": "23:20",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L08",
+      "trip_id": "L08-N1",
+      "time": "21:15",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L09",
+      "trip_id": "L09-N2",
+      "time": "23:05",
+      "record": "night-light-missing"
+    },
+    {
+      "link_id": "L10",
+      "trip_id": "L10-N1",
+      "time": "22:40",
+      "record": "night-light-missing"
+    }
+  ],
+  "reading_note": "没留灯号的站并非都停航：本件只登记灯号缺记事实；是否沿用旧连线由制图编辑在 project.json 的操作日志中裁定，不得把缺记直接改写为停航。"
+}

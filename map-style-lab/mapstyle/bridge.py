@@ -20,11 +20,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from mapstyle.engine import Pipeline  # noqa: E402
 from mapstyle.engine.reference import reference_bucket, reference_hits  # noqa: E402
+from mapstyle.night import NightService  # noqa: E402
 
 
 class Bridge:
     def __init__(self) -> None:
         self.pipeline = Pipeline()
+        self.night = NightService()
 
     def handle(self, request: dict) -> dict:
         op = request["op"]
@@ -96,6 +98,68 @@ class Bridge:
             "undo_depth": len(self.pipeline.undo_stack),
             "redo_depth": len(self.pipeline.redo_stack),
         }
+
+    # ------------------------------------------------- night theme migration
+    def op_night_state(self, args: dict) -> dict:
+        return self.night.state()
+
+    def op_night_open(self, args: dict) -> dict:
+        return self.night.reload()
+
+    def op_night_ensure(self, args: dict) -> dict:
+        return {"meta": self.night.ensure_project(), "state": self.night.state()}
+
+    def op_night_preserve_legacy(self, args: dict) -> dict:
+        self.night.ensure_project()
+        view = self.night.state()
+        return {"legacy": view["legacy"], "files": view["files"]}
+
+    def op_night_seal(self, args: dict) -> dict:
+        return self.night.seal_style_expression()
+
+    def op_night_toggle_port(self, args: dict) -> dict:
+        return self.night.toggle_port(
+            args["port_id"],
+            stopped=args.get("stopped"),
+            note=args.get("note", ""),
+        )
+
+    def op_night_decision(self, args: dict) -> dict:
+        return self.night.set_decision(
+            args["link_id"], args["policy"], note=args.get("note", "")
+        )
+
+    def op_night_set_seams(self, args: dict) -> dict:
+        return self.night.set_seams(
+            cols=args.get("cols"),
+            rows=args.get("rows"),
+            offsets=args.get("offsets"),
+            amplitude=args.get("amplitude"),
+        )
+
+    def op_night_replay(self, args: dict) -> dict:
+        return self.night.replay_operations()
+
+    def op_night_impact(self, args: dict) -> dict:
+        return self.night.verify_impact()
+
+    def op_night_persist(self, args: dict) -> dict:
+        return self.night.persist_outputs()
+
+    def op_night_delivery(self, args: dict) -> dict:
+        return self.night.delivery_check()
+
+    def op_night_check(self, args: dict) -> dict:
+        return self.night.delivery_check()
+
+    def op_night_artifact(self, args: dict) -> dict:
+        return self.night.read_artifact(args.get("name", "missing"))
+
+    def op_night_log(self, args: dict) -> dict:
+        return {"operations": self.night.store.read_operations()}
+
+    def op_night_reset(self, args: dict) -> dict:
+        return self.night.reset_project()
 
 
 def main() -> None:

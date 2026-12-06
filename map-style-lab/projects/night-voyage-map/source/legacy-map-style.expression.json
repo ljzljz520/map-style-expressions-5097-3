@@ -1,0 +1,314 @@
+{
+  "format": "map-style-expression/legacy-preserved-v1",
+  "name": "empty-attribute-station-map",
+  "preservation": "pre-migration-verbatim",
+  "source_module": "mapstyle.engine.sample",
+  "zoom_for_verdict": 10.0,
+  "thresholds": [
+    11.0,
+    13.0
+  ],
+  "layers": [
+    {
+      "id": "station",
+      "type": "station",
+      "field": "passengers",
+      "feature_count": 8
+    },
+    {
+      "id": "ferry-restricted",
+      "type": "ferry",
+      "field": "navigable",
+      "feature_count": 2
+    },
+    {
+      "id": "ferry-unknown",
+      "type": "ferry",
+      "field": "navigable",
+      "feature_count": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "station-zero",
+      "layer_id": "station",
+      "condition": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "passengers"
+          ],
+          0
+        ],
+        [
+          "not",
+          [
+            "empty",
+            [
+              "get",
+              "passengers"
+            ]
+          ]
+        ]
+      ],
+      "style": {
+        "color": "#8e44ad",
+        "width": 3.0,
+        "symbol": "circle"
+      },
+      "label": "显式零值（不取缺省色）",
+      "priority": 10
+    },
+    {
+      "id": "station-failure",
+      "layer_id": "station",
+      "condition": [
+        "all",
+        [
+          "has",
+          "passengers"
+        ],
+        [
+          "not",
+          [
+            "empty",
+            [
+              "get",
+              "passengers"
+            ]
+          ]
+        ],
+        [
+          "failed",
+          [
+            "to-number",
+            [
+              "get",
+              "passengers"
+            ]
+          ]
+        ]
+      ],
+      "style": {
+        "color": "#e74c3c",
+        "width": 3.0,
+        "symbol": "cross"
+      },
+      "label": "数值转换失败（字段存在但非数值）",
+      "priority": 20
+    },
+    {
+      "id": "station-empty",
+      "layer_id": "station",
+      "condition": [
+        "empty",
+        [
+          "get",
+          "passengers"
+        ]
+      ],
+      "style": {
+        "color": "#bdc3c7",
+        "width": 2.0,
+        "symbol": "ring"
+      },
+      "label": "空值（null 或空串）",
+      "priority": 30
+    },
+    {
+      "id": "station-missing",
+      "layer_id": "station",
+      "condition": [
+        "missing",
+        [
+          "get",
+          "passengers"
+        ]
+      ],
+      "style": {
+        "color": "#7f8c8d",
+        "width": 2.0,
+        "symbol": "diamond"
+      },
+      "label": "字段缺失",
+      "priority": 40
+    },
+    {
+      "id": "station-value",
+      "layer_id": "station",
+      "condition": [
+        "all",
+        [
+          ">",
+          [
+            "to-number",
+            [
+              "get",
+              "passengers"
+            ]
+          ],
+          0
+        ],
+        [
+          "not",
+          [
+            "empty",
+            [
+              "get",
+              "passengers"
+            ]
+          ]
+        ]
+      ],
+      "style": {
+        "color": "#16a085",
+        "width": 4.0,
+        "symbol": "circle"
+      },
+      "label": "正常正值",
+      "priority": 50
+    },
+    {
+      "id": "station-fallback",
+      "layer_id": "station",
+      "condition": true,
+      "style": {
+        "color": "#34495e",
+        "width": 1.5,
+        "symbol": "circle"
+      },
+      "label": "显式回退（缺省色，零值不可命中）",
+      "priority": 90
+    },
+    {
+      "id": "ferry-restricted-ferry-deny",
+      "layer_id": "ferry-restricted",
+      "condition": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "navigable"
+          ],
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "navigable"
+          ],
+          0
+        ]
+      ],
+      "style": {
+        "color": "#e74c3c",
+        "width": 3.0,
+        "symbol": "half-circle",
+        "passable": false
+      },
+      "label": "显式禁行值",
+      "priority": 10
+    },
+    {
+      "id": "ferry-restricted-ferry-allow",
+      "layer_id": "ferry-restricted",
+      "condition": [
+        "==",
+        [
+          "get",
+          "navigable"
+        ],
+        true
+      ],
+      "style": {
+        "color": "#229954",
+        "width": 3.0,
+        "symbol": "half-circle",
+        "passable": true
+      },
+      "label": "显式允许通航",
+      "priority": 20
+    },
+    {
+      "id": "ferry-restricted-ferry-fallback",
+      "layer_id": "ferry-restricted",
+      "condition": true,
+      "style": {
+        "color": "#2e86c1",
+        "width": 2.0,
+        "symbol": "half-circle",
+        "passable": null
+      },
+      "label": "缺通航数据：颜色照常渲染，但通行状态未知（不得当允许）",
+      "priority": 90
+    },
+    {
+      "id": "ferry-unknown-ferry-deny",
+      "layer_id": "ferry-unknown",
+      "condition": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "navigable"
+          ],
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "navigable"
+          ],
+          0
+        ]
+      ],
+      "style": {
+        "color": "#e74c3c",
+        "width": 3.0,
+        "symbol": "half-circle",
+        "passable": false
+      },
+      "label": "显式禁行值",
+      "priority": 10
+    },
+    {
+      "id": "ferry-unknown-ferry-allow",
+      "layer_id": "ferry-unknown",
+      "condition": [
+        "==",
+        [
+          "get",
+          "navigable"
+        ],
+        true
+      ],
+      "style": {
+        "color": "#229954",
+        "width": 3.0,
+        "symbol": "half-circle",
+        "passable": true
+      },
+      "label": "显式允许通航",
+      "priority": 20
+    },
+    {
+      "id": "ferry-unknown-ferry-fallback",
+      "layer_id": "ferry-unknown",
+      "condition": true,
+      "style": {
+        "color": "#2e86c1",
+        "width": 2.0,
+        "symbol": "half-circle",
+        "passable": null
+      },
+      "label": "缺通航数据：颜色照常渲染，但通行状态未知（不得当允许）",
+      "priority": 90
+    }
+  ]
+}

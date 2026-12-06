@@ -1,0 +1,29 @@
+{
+  "project_id": "night-voyage-map",
+  "name": "夜航地图的主题包迁入",
+  "schema": "night-voyage-project/v1",
+  "created_at": "2026-12-06T20:16:04+00:00",
+  "updated_at": "2026-12-06T20:16:04+00:00",
+  "sealed": false,
+  "artifacts": {
+    "source/legacy-map-style.expression.json": {
+      "path": "source/legacy-map-style.expression.json",
+      "exists": true,
+      "sha256": "be0da826c4347f957b77dc9b7b268311c1ffbe365b9c26d448f361d84ba9d90d",
+      "bytes": 6162
+    },
+    "source/night-survey.json": {
+      "path": "source/night-survey.json",
+      "exists": true,
+      "sha256": "46d6f96cd45c52ce103dd96029a606f5c8a929ce6a016a16564d27bb81980699",
+      "bytes": 6575
+    },
+    "artifacts/night-light-missing.json": {
+      "path": "artifacts/night-light-missing.json",
+      "exists": true,
+      "sha256": "cacbad9e9a9a609601f2d983c3c479214c45b1831ae9c8dc7b9da883cd2521e2",
+      "bytes": 3131
+    }
+  },
+  "last_persisted": null
+}

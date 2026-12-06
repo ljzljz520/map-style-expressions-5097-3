@@ -1,0 +1,4 @@
+{"seq": 1, "ts": "2026-12-06T20:16:04+00:00", "actor": "cartographer", "surface": "night-canvas", "op": "port_stop_set", "args": {"port_id": "P04", "stopped": true, "note": "早先画布操作：东岸石浦渡口已停夜班"}, "seed": true}
+{"seq": 2, "ts": "2026-12-06T20:16:04+00:00", "actor": "cartographer", "surface": "night-canvas", "op": "link_decision", "args": {"link_id": "L06", "policy": "carry-legacy", "note": "早先决定：夜灯缺记，沿用旧样式绿色连线（下沙返程）"}, "seed": true}
+{"seq": 3, "ts": "2026-12-06T20:16:04+00:00", "actor": "cartographer", "surface": "night-canvas", "op": "link_decision", "args": {"link_id": "L08", "policy": "light-only", "note": "早先决定：旧样式本为显式禁行红，缺灯号不沿用"}, "seed": true}
+{"seq": 4, "ts": "2026-12-06T20:16:04+00:00", "actor": "cartographer", "surface": "paper-sheets", "op": "sheet_layout", "args": {"cols": 2, "rows": 2, "seam_offsets": {}, "stagger_amplitude": 0.0}, "seed": true}

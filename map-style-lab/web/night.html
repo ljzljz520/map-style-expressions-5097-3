@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>夜航地图 · 主题包迁入｜制图编辑</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">☾</span>
+      <div>
+        <h1>夜航地图的主题包迁入 · 制图编辑</h1>
+        <p>旧样式颜色暗示夜航 → 新资料部分班次留灯号 → 纸面夜图只显示可核实的连线</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <a class="button-link" href="index.html">← 返回样式表达式工作台</a>
+      <button id="btn-reload">从落盘源件重载</button>
+      <button id="btn-replay" class="accent">回放画布操作</button>
+      <button id="btn-reset" class="danger-ghost">重置样例工程</button>
+    </div>
+  </header>
+
+  <div id="seal-banner" class="seal-banner hidden">
+    地图样式表达式已关闭编辑并原样封存（含 SHA-256）。制图编辑正从
+    <code id="banner-root"></code> 的已落盘源件接着操作，纸图样张用于核对早先决定。
+  </div>
+
+  <main class="layout night-layout">
+    <section class="canvas-panel">
+      <div class="canvas-toolbar">
+        <div class="seg" role="group" aria-label="视图">
+          <button id="mode-canvas" class="seg-btn active">制图画布</button>
+          <button id="mode-paper" class="seg-btn">纸图样张（错开接缝复核）</button>
+        </div>
+        <div class="seam-controls" id="seam-controls">
+          <label>图幅列
+            <select id="sheet-cols">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>图幅行
+            <select id="sheet-rows">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+            </select>
+          </label>
+          <label class="seam-slider">相邻接缝错开量
+            <input id="seam-amplitude" type="range" min="0" max="12" step="1" value="0" />
+            <strong id="seam-amp-val">0</strong>
+          </label>
+          <button id="btn-seam-apply">应用分幅/接缝</button>
+          <button id="btn-seam-stagger" class="accent">自动错开相邻接缝</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap night-canvas-wrap">
+        <canvas id="night-map" width="1000" height="660"></canvas>
+        <div id="night-tip" class="hover-tip hidden"></div>
+        <div id="paper-caption" class="paper-caption hidden"></div>
+      </div>
+
+      <div class="legend-bar" id="night-legend"></div>
+
+      <div class="threshold-bar">
+        <span class="hint">操作约定：单击渡口/连线查看证据与裁定；在拾取卡中标记「渡口已停夜班」或选择连线政策；双击渡口可快速切换停夜班。所有画布操作追加写入 <code>operations.jsonl</code>，可回放再现。</span>
+      </div>
+    </section>
+
+    <aside class="side-panel night-side">
+      <section class="card">
+        <h2>源件与成件（已落盘，可回读）</h2>
+        <div class="kv"><span class="k">工程目录</span><span class="v mono small" id="project-root">—</span></div>
+        <div class="kv"><span class="k">样式编辑状态</span><span class="v" id="sealed-state">—</span></div>
+        <div id="artifact-list" class="artifact-list"></div>
+        <div class="card-actions">
+          <button id="btn-preserve">核验旧样式原样</button>
+          <button id="btn-seal" class="accent">封存表达式并关编辑</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>夜灯缺记清单（没留灯号 ≠ 都停航）</h2>
+        <div id="missing-summary" class="hint"></div>
+        <div id="missing-table" class="missing-table"></div>
+      </section>
+
+      <section class="card">
+        <h2>画布拾取与裁定</h2>
+        <div id="pick-panel" class="pick-panel empty">点击画布上的渡口或连线，查看灯号、旧样式证据与当前判定。</div>
+      </section>
+
+      <section class="card">
+        <h2>成件牵连核实</h2>
+        <div id="impact-panel" class="impact-panel"></div>
+        <div class="card-actions">
+          <button id="btn-verify-impact">核实成件是否被牵连</button>
+          <button id="btn-persist" class="accent">重新落盘主题包成件</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>交付检查 · 夜图能走通的线</h2>
+        <div id="delivery-panel" class="delivery-panel"></div>
+        <div class="card-actions">
+          <button id="btn-delivery" class="accent">查夜图能走通的线（落盘报告）</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>纸图样张核对早先决定</h2>
+        <div id="sheet-check-panel" class="sheet-check-panel"></div>
+      </section>
+
+      <section class="card">
+        <h2>画布操作日志（回放再现）</h2>
+        <div id="log-panel" class="log-panel"></div>
+        <div class="card-actions">
+          <button id="btn-replay-log">回放当时的画布操作</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section id="night-modal" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h2 id="night-modal-title">成件回读</h2>
+        <button id="night-modal-close">×</button>
+      </div>
+      <div id="night-modal-body" class="modal-body"></div>
+    </div>
+  </section>
+
+  <footer class="statusbar">
+    <span id="night-status">就绪：正在从落盘源件打开夜航迁移工程…</span>
+    <span id="night-engine"></span>
+  </footer>
+
+  <script src="night.js"></script>
+</body>
+</html>

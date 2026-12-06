@@ -1,0 +1,374 @@
+{
+  "schema": "night-survey/v1",
+  "name": "夜航渡口新资料（灯号班次）",
+  "bounds": {
+    "minx": 8.0,
+    "maxx": 94.0,
+    "miny": 14.0,
+    "maxy": 90.0
+  },
+  "river": [
+    [
+      4,
+      60
+    ],
+    [
+      18,
+      58
+    ],
+    [
+      30,
+      55
+    ],
+    [
+      44,
+      56
+    ],
+    [
+      52,
+      54
+    ],
+    [
+      62,
+      50
+    ],
+    [
+      74,
+      46
+    ],
+    [
+      86,
+      48
+    ],
+    [
+      98,
+      52
+    ]
+  ],
+  "ports": [
+    {
+      "id": "P01",
+      "name": "津口",
+      "bank": "北岸",
+      "geometry": [
+        16,
+        80
+      ],
+      "note": "北岸西端返程集散点"
+    },
+    {
+      "id": "P02",
+      "name": "芦湾",
+      "bank": "北岸",
+      "geometry": [
+        42,
+        84
+      ],
+      "note": "北岸中部渔村渡口"
+    },
+    {
+      "id": "P03",
+      "name": "星桥",
+      "bank": "北岸",
+      "geometry": [
+        70,
+        80
+      ],
+      "note": "北岸东端，邻星桥闸"
+    },
+    {
+      "id": "P04",
+      "name": "石浦",
+      "bank": "东岸",
+      "geometry": [
+        90,
+        58
+      ],
+      "note": "东岸石浦港，早先画布裁定已停夜班"
+    },
+    {
+      "id": "P05",
+      "name": "灯洲",
+      "bank": "中洲",
+      "geometry": [
+        52,
+        54
+      ],
+      "note": "河心灯洲，夜航集会与返程起点"
+    },
+    {
+      "id": "P06",
+      "name": "榕渡",
+      "bank": "南岸",
+      "geometry": [
+        24,
+        26
+      ],
+      "note": "南岸西端榕树渡口"
+    },
+    {
+      "id": "P07",
+      "name": "下沙",
+      "bank": "南岸",
+      "geometry": [
+        50,
+        20
+      ],
+      "note": "南岸中部下沙码头"
+    },
+    {
+      "id": "P08",
+      "name": "南闸",
+      "bank": "南岸",
+      "geometry": [
+        78,
+        26
+      ],
+      "note": "南岸东端南闸口"
+    }
+  ],
+  "links": [
+    {
+      "id": "L01",
+      "name": "津口—灯洲",
+      "from": "P01",
+      "to": "P05",
+      "bend": 7.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": true,
+          "name": "旧图绿灯渡"
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L01-N1",
+          "time": "21:05",
+          "light": "green"
+        },
+        {
+          "trip_id": "L01-N2",
+          "time": "23:50",
+          "light": null
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "芦湾—灯洲",
+      "from": "P02",
+      "to": "P05",
+      "bend": -5.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": true
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L02-N1",
+          "time": "22:10",
+          "light": "white"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "星桥—灯洲",
+      "from": "P03",
+      "to": "P05",
+      "bend": 8.0,
+      "legacy": {
+        "layer_id": "ferry-unknown",
+        "properties": {
+          "name": "旧图缺字段渡"
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L03-N1",
+          "time": "21:30",
+          "light": null
+        },
+        {
+          "trip_id": "L03-N2",
+          "time": "23:10",
+          "light": null
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "石浦—灯洲",
+      "from": "P04",
+      "to": "P05",
+      "bend": -6.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": false
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L04-N1",
+          "time": "20:50",
+          "light": "red"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "榕渡—灯洲",
+      "from": "P05",
+      "to": "P06",
+      "bend": 6.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": true
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L05-N1",
+          "time": "22:00",
+          "light": "green"
+        },
+        {
+          "trip_id": "L05-N2",
+          "time": "23:30",
+          "light": "green"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "下沙—灯洲",
+      "from": "P05",
+      "to": "P07",
+      "bend": -7.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": true
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L06-N1",
+          "time": "21:40",
+          "light": null
+        },
+        {
+          "trip_id": "L06-N2",
+          "time": "23:20",
+          "light": null
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "下沙—南闸",
+      "from": "P07",
+      "to": "P08",
+      "bend": 5.0,
+      "legacy": {
+        "layer_id": "ferry-unknown",
+        "properties": {
+          "name": "旧图蓝色回退渡"
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L07-N1",
+          "time": "22:30",
+          "light": "white"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "榕渡—下沙",
+      "from": "P06",
+      "to": "P07",
+      "bend": -6.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": false
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L08-N1",
+          "time": "21:15",
+          "light": null
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "name": "石浦—南闸",
+      "from": "P04",
+      "to": "P08",
+      "bend": 8.0,
+      "legacy": {
+        "layer_id": "ferry-restricted",
+        "properties": {
+          "navigable": true
+        }
+      },
+      "trips": [
+        {
+          "trip_id": "L09-N1",
+          "time": "21:20",
+          "light": "green"
+        },
+        {
+          "trip_id": "L09-N2",
+          "time": "23:05",
+          "light": null
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "星桥—南闸",
+      "from": "P03",
+      "to": "P08",
+      "bend": -9.0,
+      "legacy": {
+        "layer_id": "ferry-unknown",
+        "properties": {}
+      },
+      "trips": [
+        {
+          "trip_id": "L10-N1",
+          "time": "22:40",
+          "light": null
+        }
+      ]
+    }
+  ],
+  "return_check": {
+    "origin": "P05",
+    "label": "灯洲夜集旅客返程",
+    "required_returns": [
+      "P01",
+      "P02",
+      "P06"
+    ],
+    "all_targets": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P06",
+      "P07",
+      "P08"
+    ]
+  }
+}

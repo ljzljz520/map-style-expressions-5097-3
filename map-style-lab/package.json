@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "python3 -m unittest discover -s tests -v",
-    "inspect": "python3 cli.py"
+    "inspect": "python3 cli.py",
+    "night": "python3 -m mapstyle.night.cli"
   },
   "engines": {
     "node": ">=18"
